@@ -1,0 +1,115 @@
+:root {
+  /* light theme — restrained, high-contrast where it counts */
+  --bg: #ffffff;
+  --bg-sunken: #fafafa;
+  --surface: #ffffff;
+  --text: #0a0a0a;
+  --text-soft: #525252;
+  --text-faint: #a3a3a3;
+  --border: #ededed;
+  --border-strong: #e0e0e0;
+  --accent: #0a0a0a;
+  --accent-tint: #f4f4f5;
+  --selected: #f4f4f5;
+  --highlight: #1d4ed8;
+  --ring: rgba(10, 10, 10, 0.08);
+  --scrim: rgba(17, 17, 17, 0.18);
+  --toast-bg: #111111;
+  --toast-fg: #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-pop:
+    0 0 0 1px rgba(0, 0, 0, 0.04),
+    0 8px 24px -6px rgba(0, 0, 0, 0.12),
+    0 24px 64px -12px rgba(0, 0, 0, 0.18);
+
+  --radius: 14px;
+  --radius-row: 9px;
+
+  /* one scale, tool-weighted: the input is the hero, not the headline */
+  --type-display: clamp(30px, 4.5vw, 44px);
+  --type-body: 15px;
+  --type-ui: 14px;
+  --type-meta: 12px;
+  --type-micro: 11px;
+
+  /* emphasis is a design token applied to data, never <em> markup */
+  --emphasis-color: var(--text-faint);
+  --emphasis-weight: 650;
+
+  --font:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', 'Menlo', monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0b;
+    --bg-sunken: #111113;
+    --surface: #161618;
+    --text: #f4f4f5;
+    --text-soft: #a1a1aa;
+    --text-faint: #6b6b73;
+    --border: #26262a;
+    --border-strong: #34343a;
+    --accent: #f4f4f5;
+    --accent-tint: #1f1f23;
+    --selected: #232327;
+    --highlight: #60a5fa;
+    --ring: rgba(255, 255, 255, 0.08);
+    --scrim: rgba(0, 0, 0, 0.5);
+    --toast-bg: #f4f4f5;
+    --toast-fg: #0a0a0a;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-pop:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 8px 24px -6px rgba(0, 0, 0, 0.5),
+      0 24px 64px -12px rgba(0, 0, 0, 0.7);
+
+    --emphasis-color: var(--text-faint);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__nuxt {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+kbd {
+  font-family: var(--font);
+  font-size: var(--type-micro);
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-sunken);
+  color: var(--text-soft);
+  box-shadow: var(--shadow-sm);
+  min-width: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+::selection {
+  background: var(--accent-tint);
+}
